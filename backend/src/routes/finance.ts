@@ -137,5 +137,14 @@ export async function handleFinanceRoutes(request: Request, env: Env, url: URL):
         return Response.json({ startDate, endDate, totalExpense, count: transactions.length, hasMore: data.hasMore }, { headers: corsHeaders });
     }
 
+    // --- Transactions API ---
+    if (url.pathname === '/api/transactions') {
+        const headers = { 'access_token': env.ASAAS_API_KEY, 'User-Agent': 'Asaas-Dashboard-App' };
+        const res = await fetch(`${ASAAS_BASE_URL}/financialTransactions?limit=20`, { headers });
+        if (!res.ok) return createErrorResponse('Asaas API Error (Transactions)', res.status, await res.text());
+        const data = await res.json() as any;
+        return Response.json(data, { headers: corsHeaders });
+    }
+
     return null;
 }
