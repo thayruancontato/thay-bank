@@ -93,6 +93,54 @@ export function HomeGrokInsight() {
                 message += `> "Juros compostos são a oitava maravilha do mundo. Aquele que entende, ganha. Aquele que não entende, paga." - Albert Einstein.\n\n`;
 
                 message += `Você está no controle da sua narrativa financeira. Cada real que você investe é um soldado que trabalha incansavelmente para você, 24 horas por dia, sem pedir férias. Construa seu exército.\n\n`;
+                // --- VISUAL INTELLIGENCE (RECEIPT ANALYSIS) ---
+                let visualAnalysis = "";
+                try {
+                    // Fetch local history (manual entries with potential receipts)
+                    const [historyRes] = await Promise.all([
+                        fetch(`${WORKER_URL}/api/finance/expense-entry?month=${new Date().toISOString().slice(0, 7)}`)
+                    ]);
+
+                    if (historyRes.ok) {
+                        const historyData = await historyRes.json() as any[];
+                        // Filter items with receipts
+                        const itemsWithReceipts = historyData.filter((item: any) => item.receipt_base64 && item.receipt_base64.length > 100).slice(0, 3); // Analyze top 3 to avoid timeouts
+
+                        if (itemsWithReceipts.length > 0) {
+                            visualAnalysis += `\n**8. INTELIGÊNCIA VISUAL (COMPROVANTES)** 👁️\n`;
+                            visualAnalysis += `Analisei ${itemsWithReceipts.length} comprovantes recentes com meus módulos de visão:\n`;
+
+                            for (const item of itemsWithReceipts) {
+                                try {
+                                    const aiRes = await fetch(`${WORKER_URL}/api/ai/analyze`, {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                            imageBase64: item.receipt_base64.split(',')[1] || item.receipt_base64,
+                                            prompt: "Analise este comprovante. Diga em 1 frase curta: O que foi comprado, o valor e se parece um gasto essencial ou supérfluo."
+                                        })
+                                    });
+
+                                    if (aiRes.ok) {
+                                        const aiData = await aiRes.json();
+                                        const analysisText = typeof aiData === 'string' ? aiData :
+                                            (aiData.candidates?.[0]?.content?.parts?.[0]?.text || "Análise indisponível.");
+                                        visualAnalysis += `• **${item.description}**: ${analysisText.trim()}\n`;
+                                    }
+                                } catch (err) {
+                                    console.error("Failed to analyze receipt", err);
+                                }
+                            }
+                            visualAnalysis += `\n`;
+                        }
+                    }
+                } catch (visualError) {
+                    console.error("Visual intelligence error", visualError);
+                }
+
+                // Append Visual Analysis to Message
+                message += visualAnalysis;
+
                 message += `**Fim do Relatório.** 🚀`;
 
                 setAnalysis(message);

@@ -1,11 +1,13 @@
 import { handleFinanceRoutes } from './routes/finance';
 import { handlePixRoutes } from './routes/pix';
 import { handleWebhookRoutes } from './routes/webhooks';
+import { handleAIRoutes } from './routes/ai';
 import { corsHeaders, createErrorResponse } from './utils/response';
 
 export interface Env {
 	ASAAS_API_KEY: string;
 	WEBHOOK_TOKEN: string;
+	GEMINI_API_KEY: string;
 	asaas_dashboard_db: D1Database;
 }
 
@@ -31,6 +33,9 @@ export default {
 
 			const pixResponse = await handlePixRoutes(request, env, url);
 			if (pixResponse) return pixResponse;
+
+			const aiResponse = await handleAIRoutes(request, env, url);
+			if (aiResponse) return aiResponse;
 
 			const financeResponse = await handleFinanceRoutes(request, env, url);
 			if (financeResponse) return financeResponse;
