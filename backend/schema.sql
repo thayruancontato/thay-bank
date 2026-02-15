@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS balance_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  value REAL NOT NULL,
+  date TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+  id TEXT PRIMARY KEY,
+  date TEXT NOT NULL,
+  description TEXT,
+  value REAL NOT NULL,
+  type TEXT NOT NULL,
+  status TEXT NOT NULL
+);

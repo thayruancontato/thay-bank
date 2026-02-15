@@ -1,0 +1,45 @@
+* {
+  border-radius: 0 !important;
+}
+
+:root {
+  --tui-primary: #00034d;
+  --tui-primary-muted: rgba(0, 3, 77, 0.05);
+  --tui-font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  --tui-border: #e2e8f0;
+  --tui-bg: #f8fafc;
+  --tui-header-height: 64px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--tui-font-family);
+  background: var(--tui-bg);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Linear Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
